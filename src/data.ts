@@ -352,7 +352,7 @@ export const WORK_GALLERIES = {
       "src": "/media/motion-graphics/17.jpg",
       "video": "/media/motion-graphics/17.mp4",
       "preview": "/media/motion-graphics/17-preview.mp4",
-      "aspectRatio": "1920 / 600"
+      "aspectRatio": "15 / 2"
     },
     {
       "id": 217,
@@ -361,7 +361,7 @@ export const WORK_GALLERIES = {
       "src": "/media/motion-graphics/18.jpg",
       "video": "/media/motion-graphics/18.mp4",
       "preview": "/media/motion-graphics/18-preview.mp4",
-      "aspectRatio": "1920 / 1080"
+      "aspectRatio": "1 / 2"
     },
     {
       "id": 26,
