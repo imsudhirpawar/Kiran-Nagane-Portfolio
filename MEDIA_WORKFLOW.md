@@ -61,18 +61,38 @@ git config user.email "imsudhirpawar@gmail.com"
 npm ci
 ```
 
-If your clone predates the media setup and `scripts/prepare-video.sh` is missing after `git pull --ff-only`, copy the script, this guide, and the updated README from your local website folder into the clone. Include the three files in your next commit so the next Mac gets the setup when you clone.
+If your clone predates the media setup and `scripts/prepare-video.sh` is missing after `git pull --ff-only`, copy the scripts, this guide, and the updated README from your local website folder into the clone. Include these files in your next commit so the next Mac gets the setup when you clone.
 
 ```sh
 website="$HOME/Documents/Projects/Websites/Kiran Porfolio Updated"
 cd "$HOME/Kiran-Portfolio"
 mkdir -p scripts
-cp "$website/scripts/prepare-video.sh" scripts/
+cp "$website/scripts/prepare-video.sh" "$website/scripts/publish-video.mjs" scripts/
 cp "$website/MEDIA_WORKFLOW.md" "$website/README.md" ./
-git add -- scripts/prepare-video.sh MEDIA_WORKFLOW.md README.md
+git add -- scripts/prepare-video.sh scripts/publish-video.mjs MEDIA_WORKFLOW.md README.md
 ```
 
-## 2. Make a poster, muted preview, and web video
+## 2. Add and publish a clip interactively
+
+Run this from the GitHub checkout on `main`. The script uses the repository’s configured SSH key.
+
+```sh
+cd "$HOME/Kiran-Portfolio"
+npm ci
+bash scripts/prepare-video.sh
+```
+
+Answer the prompts for the source file, **Videos** or **Motion**, the project title, filename, short description, poster start time, and whether the clip goes first or last. Drag the file into Terminal at the first prompt or paste its path. The original file can stay in Downloads, Movies, or any other folder.
+
+The script makes the web video, poster, and muted preview, adds the entry to `src/data.ts`, and runs the build. Answer **yes** at the last prompt to commit and push the four project files. The script then checks that the live site serves the video and lists it in the gallery. Answer **no** to leave the clip ready for local review. You can run `npm run dev` and publish it manually using the last section of this guide.
+
+If Git rejects the push, the commit remains on your Mac. Fix the Git error, then run `git push origin main` again. If the deploy check times out, use the [Netlify Deploys dashboard](https://app.netlify.com/projects/kiran-nagane/deploys) and rerun verification with your clip’s actual path.
+
+```sh
+node scripts/publish-video.mjs --verify /media/video-edits/brand-film.mp4
+```
+
+## 3. Generate media without publishing
 
 Work from the repository root. The command below is for the GitHub checkout. To try it in the original working folder on the current Mac, use `cd "$HOME/Documents/Projects/Websites/Kiran Porfolio Updated"` first.
 
@@ -120,7 +140,7 @@ ffprobe -v error -select_streams v:0 -show_entries stream=width,height \
   -of csv=p=0:s=x "$video"
 ```
 
-## 3. Register the files in the gallery
+## 4. Register the files in the gallery manually
 
 Open [src/data.ts](src/data.ts) and find `WORK_GALLERIES`. Add an entry to the correct array. Use a new `id` and copy the path and aspect ratio printed by the script. For example, a landscape 1280 × 720 export could use this entry inside `Videos`.
 
@@ -143,7 +163,7 @@ File paths inside `src/data.ts` begin with `/media/` or `/images/`. Files on dis
 - **Update experience, services, or contact details** in `EXPERIENCE`, `SERVICES`, or `CONTACT` in [src/data.ts](src/data.ts). Put the newest role first in `EXPERIENCE`. Replace `public/kiran-nagane-resume.pdf` to update the résumé download.
 - **Change layout or copy** in [src/components](src/components). Page order is in [src/App.tsx](src/App.tsx), and shared styles are in [src/index.css](src/index.css).
 
-## 4. Preview and publish
+## 5. Preview and publish manually
 
 ```sh
 npm run dev

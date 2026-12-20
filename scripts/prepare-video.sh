@@ -3,7 +3,10 @@ set -euo pipefail
 
 usage() {
   cat <<'TEXT'
-Usage: bash scripts/prepare-video.sh SOURCE {videos|motion} SLUG [START_SECONDS]
+Usage: bash scripts/prepare-video.sh
+       bash scripts/prepare-video.sh SOURCE {videos|motion} SLUG [START_SECONDS]
+
+Run without arguments to add a clip interactively and optionally deploy it.
 
 Example: bash scripts/prepare-video.sh "$HOME/Movies/Brand Film.mov" videos brand-film 2
 Use a lowercase slug with letters, numbers, and hyphens.
@@ -18,6 +21,11 @@ fail() {
 if [[ ${1:-} == --help || ${1:-} == -h ]]; then
   usage
   exit 0
+fi
+
+if (( $# == 0 )); then
+  command -v node >/dev/null || fail "Install Node.js 24 before using the interactive workflow."
+  exec node "$(dirname -- "${BASH_SOURCE[0]}")/publish-video.mjs"
 fi
 
 if (( $# < 3 || $# > 4 )); then

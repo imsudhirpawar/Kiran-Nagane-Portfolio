@@ -22,4 +22,4 @@ Run `npm run preview` after building to check the production output locally. Con
 - Edit `src/data.ts` for contact details, work, skills and experience. If contact details or experience change, also update the downloadable résumé at `public/kiran-nagane-resume.pdf`.
 - Add videos, motion work, and graphics to `public/media` and list them under `Videos`, `Motion`, or `Graphics` in `WORK_GALLERIES` in `src/data.ts`. For images, set `src` to the image. For clips, set `src` to a poster image and `video` to an H.264 MP4. Use `preview` for a short, muted gallery loop and `aspectRatio` to preserve the clip’s framing.
 
-See the [macOS media workflow](MEDIA_WORKFLOW.md) for the import command, manual FFmpeg commands, new Mac setup, and deployment steps.
+Run `bash scripts/prepare-video.sh` for a guided import and deploy. See the [macOS media workflow](MEDIA_WORKFLOW.md) for setup, manual FFmpeg commands, and deployment steps.
