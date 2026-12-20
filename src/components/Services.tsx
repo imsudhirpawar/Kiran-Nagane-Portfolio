@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Asterisk, Plus } from "lucide-react";
-import { SERVICES } from "../data";
+import { SERVICES, SITE_COPY } from "../data";
 
 export default function Services() {
   const [open, setOpen] = useState(0);
@@ -21,7 +21,7 @@ export default function Services() {
               <span className="block font-serif text-[clamp(2.2rem,5vw,4.5rem)] normal-case italic text-accent">for brands.</span>
             </h2>
             <p className="mt-6 max-w-xs text-[13px] leading-relaxed text-paper/65">
-              Art direction, video editing and motion graphics, outdoor and print design, and social content.
+              {SITE_COPY.servicesIntroduction}
             </p>
             <a
               href="#contact"

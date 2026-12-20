@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowDownRight, Download } from "lucide-react";
-import { CONTACT } from "../data";
+import { CONTACT, SITE_COPY } from "../data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -18,7 +18,7 @@ export default function Hero() {
               transition={{ duration: 0.9, ease, delay: 0.18 }}
               className="block overflow-hidden pb-[0.08em]"
             >
-              <span className="block text-[clamp(4.6rem,17vw,13.5rem)]">KIRAN</span>
+              <span className="block text-[clamp(4.6rem,17vw,13.5rem)]">{SITE_COPY.heroFirstName}</span>
             </motion.span>
 
             <motion.span
@@ -27,7 +27,7 @@ export default function Hero() {
               transition={{ duration: 0.9, ease, delay: 0.32 }}
               className="block overflow-hidden pb-[0.06em]"
             >
-              <span className="text-outline block text-[clamp(4.6rem,17vw,13.5rem)]">NAGANE</span>
+              <span className="text-outline block text-[clamp(4.6rem,17vw,13.5rem)]">{SITE_COPY.heroLastName}</span>
             </motion.span>
 
             <motion.span
@@ -46,7 +46,7 @@ export default function Hero() {
             transition={{ duration: 0.7, ease, delay: 0.7 }}
             className="mt-5 max-w-md text-[13px] leading-relaxed text-ink/75 sm:mt-6 sm:text-sm"
           >
-            I lead the visual direction of campaigns and edit videos for digital, social, and outdoor formats.
+            {SITE_COPY.heroIntroduction}
           </motion.p>
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <a href="#work" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-ink hover:bg-ink hover:text-paper">
@@ -73,7 +73,7 @@ export default function Hero() {
                 className="absolute inset-0 -translate-x-4 translate-y-4 rounded-t-full rounded-b-[2rem] bg-accent"
               />
               <img
-                src="/images/profile.jpeg"
+                src={CONTACT.portrait}
                 alt={CONTACT.name}
                 width={400}
                 height={400}
@@ -85,7 +85,7 @@ export default function Hero() {
 
             {/* Signature-ish tag */}
             <p className="pointer-events-none absolute -bottom-4 left-1 font-serif text-xl italic text-ink/60 sm:text-2xl">
-              — Kiran
+              — {SITE_COPY.heroFirstName}
             </p>
           </motion.div>
         </div>

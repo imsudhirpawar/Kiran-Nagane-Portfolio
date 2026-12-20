@@ -1,5 +1,9 @@
 # Kiran Nagane portfolio
 
+## Portfolio Studio
+
+Run `npm run studio` to open the local editor and preview. See the [Studio guide](STUDIO.md) for uploads, editing, and publishing.
+
 ## Preview locally
 
 Use Node.js 24.

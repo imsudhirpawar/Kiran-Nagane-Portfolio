@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, Asterisk, ChevronDown, MapPin, Palette, Rocket, Sparkles } from "lucide-react";
 
-import { CONTACT } from "../data";
+import { CONTACT, SITE_COPY } from "../data";
 
 const FACTS = [
   { k: "Based in", v: CONTACT.location },
@@ -34,18 +34,18 @@ export default function About() {
               <Asterisk size={14} className="text-accent" /> ( 01 ) — The Profile
             </p>
             <h2 className="max-w-lg font-display text-[clamp(2rem,4.4vw,4.1rem)] uppercase leading-[0.97] tracking-tight">
-              Design that{" "}
-              <span className="whitespace-nowrap font-serif normal-case italic text-accent">speaks before</span>{" "}
-              it sells.
+              {SITE_COPY.aboutHeadingStart}{" "}
+              <span className="whitespace-nowrap font-serif normal-case italic text-accent">{SITE_COPY.aboutHeadingAccent}</span>{" "}
+              {SITE_COPY.aboutHeadingEnd}
             </h2>
           </div>
 
           <div className="max-w-xl space-y-2.5 text-sm leading-relaxed text-paper/75 sm:text-[15px]">
             <p>
-              I’m a Mumbai-based art director and video editor with over five years of experience.
+              {SITE_COPY.aboutIntroduction}
             </p>
             <p>
-              At <span className="text-paper">The Brand Sigma (Podhigai Media Group)</span>, I led creative direction and worked with design and video teams to bring campaigns into production.
+              At <span className="text-paper">{SITE_COPY.aboutCompany}</span>, {SITE_COPY.aboutCompanyDetail}
             </p>
             <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-semibold text-accent hover:underline">
               LinkedIn <ArrowUpRight size={15} />
@@ -58,7 +58,7 @@ export default function About() {
             See more <ChevronDown size={15} className="transition-transform group-open/details:rotate-180" />
           </summary>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-paper/75">
-            My work spans outdoor advertising, print, digital campaigns and video. I also bring experience in photography and product imagery.
+            {SITE_COPY.aboutDetails}
           </p>
           <div className="mt-4 grid items-start gap-4 md:grid-cols-[1.15fr_1fr] md:gap-6">
             {/* Principles */}

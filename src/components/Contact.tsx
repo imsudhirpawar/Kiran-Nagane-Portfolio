@@ -1,6 +1,6 @@
 import { FormEvent, useState } from "react";
 import { ArrowRight, Asterisk, Mail, MapPin, Phone, Send } from "lucide-react";
-import { CONTACT } from "../data";
+import { CONTACT, SITE_COPY } from "../data";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -63,7 +63,7 @@ export default function Contact() {
                 <MapPin size={12} className="text-accent" /> Location
               </span>
               <p className="mt-1.5 font-display text-[clamp(1.3rem,3.6vw,2.2rem)] uppercase leading-tight text-paper">
-                Mumbai<span className="text-accent">,</span> India
+                {CONTACT.location}
                 <span className="mt-1 block font-sans text-[10px] font-normal normal-case tracking-normal text-paper/45">
                   India Standard Time (UTC+5:30)
                 </span>
@@ -71,7 +71,7 @@ export default function Contact() {
             </div>
 
             <p className="mt-6 max-w-sm text-[12px] leading-relaxed text-paper/55">
-              I’m open to full-time art direction and video editing roles.
+              {SITE_COPY.contactAvailability}
             </p>
           </div>
 
