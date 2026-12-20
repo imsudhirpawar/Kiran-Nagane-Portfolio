@@ -1,3 +1,5 @@
+cd "$HOME/Documents/Projects/Websites/Kiran-Portfolio" && npm run studio
+
 # Kiran’s portfolio media workflow for macOS
 
 Use this guide to add or rearrange work, preview it locally, and deploy it to the existing Netlify site. The [GitHub repository](https://github.com/imsudhirpawar/Kiran-Nagane-Portfolio) uses `main`, and the live site is [kiran-nagane.netlify.app](https://kiran-nagane.netlify.app/).
@@ -52,8 +54,8 @@ Clone the repo once. If you already have a clone you want to use, go into its fo
 
 ```sh
 kiran_ssh="ssh -o IdentitiesOnly=yes -i \"$kiran_key\""
-GIT_SSH_COMMAND="$kiran_ssh" git clone git@github.com:imsudhirpawar/Kiran-Nagane-Portfolio.git "$HOME/Kiran-Portfolio"
-cd "$HOME/Kiran-Portfolio"
+GIT_SSH_COMMAND="$kiran_ssh" git clone git@github.com:imsudhirpawar/Kiran-Nagane-Portfolio.git "$HOME/Documents/Projects/Websites/Kiran-Portfolio"
+cd "$HOME/Documents/Projects/Websites/Kiran-Portfolio"
 git remote set-url origin git@github.com:imsudhirpawar/Kiran-Nagane-Portfolio.git
 git config core.sshCommand "$kiran_ssh"
 git config user.name "Sudhir Pawar"
@@ -65,7 +67,7 @@ If your clone predates the media setup and `scripts/prepare-video.sh` is missing
 
 ```sh
 website="$HOME/Documents/Projects/Websites/Kiran Porfolio Updated"
-cd "$HOME/Kiran-Portfolio"
+cd "$HOME/Documents/Projects/Websites/Kiran-Portfolio"
 mkdir -p scripts
 cp "$website/scripts/prepare-video.sh" "$website/scripts/publish-video.mjs" scripts/
 cp "$website/MEDIA_WORKFLOW.md" "$website/README.md" ./
@@ -77,7 +79,7 @@ git add -- scripts/prepare-video.sh scripts/publish-video.mjs MEDIA_WORKFLOW.md 
 Run this from the GitHub checkout on `main`. The script uses the repository’s configured SSH key.
 
 ```sh
-cd "$HOME/Kiran-Portfolio"
+cd "$HOME/Documents/Projects/Websites/Kiran-Portfolio"
 npm ci
 bash scripts/prepare-video.sh
 ```
@@ -97,7 +99,7 @@ node scripts/publish-video.mjs --verify /media/video-edits/brand-film.mp4
 Work from the repository root. The command below is for the GitHub checkout. To try it in the original working folder on the current Mac, use `cd "$HOME/Documents/Projects/Websites/Kiran Porfolio Updated"` first.
 
 ```sh
-cd "$HOME/Kiran-Portfolio"
+cd "$HOME/Documents/Projects/Websites/Kiran-Portfolio"
 git pull --ff-only
 bash scripts/prepare-video.sh "$HOME/Movies/Brand Film.mov" videos brand-film 2
 ```
