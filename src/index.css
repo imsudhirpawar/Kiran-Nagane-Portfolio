@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — warm paper, deep ink, international orange */
+  --color-paper: #ede9dd;
+  --color-paper2: #e3ded0;
+  --color-ink: #171512;
+  --color-ink2: #1f1d19;
+  --color-ink3: #2a2823;
+  --color-accent: #ff4d00;
+  --color-accent-deep: #e03e00;
+  --color-line: rgba(23, 21, 18, 0.16);
+  --color-line-paper: rgba(237, 233, 221, 0.14);
+
+  --font-display: "Anton", "Arial Black", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-ink);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 99px;
+    border: 2px solid var(--color-ink);
+  }
+}
+
+@layer utilities {
+  /* Huge poster type */
+  .text-outline {
+    -webkit-text-stroke: 1.6px var(--color-ink);
+    color: transparent;
+  }
+  .text-outline-paper {
+    -webkit-text-stroke: 1.6px var(--color-paper);
+    color: transparent;
+  }
+  .text-outline-thin {
+    -webkit-text-stroke: 1.1px var(--color-ink);
+    color: transparent;
+  }
+
+  /* Grain texture overlay */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 260px 260px;
+    animation: grain-shift 9s steps(6) infinite;
+  }
+
+  /* Blueprint grid on paper sections */
+  .blueprint {
+    background-image:
+      linear-gradient(to right, rgba(23, 21, 18, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 21, 18, 0.05) 1px, transparent 1px);
+    background-size: clamp(64px, 8vw, 128px) clamp(64px, 8vw, 128px);
+  }
+  .blueprint-dark {
+    background-image:
+      linear-gradient(to right, rgba(237, 233, 221, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(237, 233, 221, 0.05) 1px, transparent 1px);
+    background-size: clamp(64px, 8vw, 128px) clamp(64px, 8vw, 128px);
+  }
+
+  /* Vertical edge text */
+  .vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Marquee */
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-reverse {
+    animation-direction: reverse;
+  }
+  .marquee-paused:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 16s linear infinite;
+  }
+
+  .animate-pulse-dot {
+    animation: pulse-dot 1.6s ease-in-out infinite;
+  }
+
+  /* Keep the native pointer available in modal and fullscreen viewers. */
+  .has-custom-cursor:not(:has(dialog[open], :fullscreen)),
+  .has-custom-cursor:not(:has(dialog[open], :fullscreen)) * {
+    cursor: none !important;
+  }
+
+  /* Underline link sweep */
+  .link-sweep {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: 2px;
+  }
+  .link-sweep:hover {
+    background-size: 100% 2px;
+  }
+
+  /* Work card hover wipe */
+  .card-wipe {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+  }
+  .group:hover .card-wipe {
+    transform: scale(1.055);
+    filter: saturate(1.1) contrast(1.02);
+  }
+
+  input,
+  textarea {
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+  50% { opacity: 0.75; transform: scale(0.82); box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.12); }
+}
+
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 2%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow,
+  .animate-pulse-dot,
+  .grain::after {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer base {
+  section[id] { scroll-margin-top: 70px; }
+  :focus-visible { outline: 2px solid var(--color-accent-deep); outline-offset: 3px; }
+  html:has(dialog[open]) { overflow: hidden; }
+}
+
+html:has(dialog[open], :fullscreen) .custom-cursor-decoration {
+  visibility: hidden;
+}
+
+dialog,
+dialog::backdrop {
+  cursor: default;
+}
+
+dialog button {
+  cursor: pointer;
+}
