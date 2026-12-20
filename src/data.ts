@@ -52,10 +52,10 @@ export const WORK_GALLERIES = {
       "id": 101,
       "title": "Phishing awareness spot",
       "tag": "Video editing",
-      "src": "/media/video-edits/02-short.jpg",
-      "video": "/media/video-edits/02-short.mp4",
-      "preview": "/media/video-edits/02-short-preview.mp4",
-      "aspectRatio": "1920 / 1080"
+      "src": "/media/video-edits/phishing-awareness-spot-mxvjjky0-1.jpg",
+      "video": "/media/video-edits/phishing-awareness-spot-mxvjjky0-1.mp4",
+      "preview": "/media/video-edits/phishing-awareness-spot-mxvjjky0-1-preview.mp4",
+      "aspectRatio": "720 / 1080"
     },
     {
       "id": 102,
@@ -191,13 +191,6 @@ export const WORK_GALLERIES = {
       "video": "/media/video-edits/16.mp4",
       "preview": "/media/video-edits/16-preview.mp4",
       "aspectRatio": "1520 / 760"
-    },
-    {
-      "id": 25,
-      "title": "Zepto × Maggi",
-      "tag": "Outdoor campaign film",
-      "src": "/media/option.jpg",
-      "video": "/media/option.mp4"
     }
   ],
   "Motion": [
