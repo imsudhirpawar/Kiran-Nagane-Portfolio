@@ -7,10 +7,10 @@ import App from "./App";
 declare const __PORTFOLIO_ONLINE__: boolean;
 
 const root = createRoot(document.getElementById("root")!);
-function render(key = "original") {
+function render() {
   root.render(
     <StrictMode>
-      <App key={key} />
+      <App />
     </StrictMode>
   );
 }
@@ -23,7 +23,7 @@ if (__PORTFOLIO_ONLINE__ || new URLSearchParams(window.location.search).has("clo
     .then((snapshot) => {
       if (!snapshot?.content) return;
       applyPortfolioContent(snapshot.content);
-      render("cloud");
+      render();
     })
     .catch(() => {});
 }

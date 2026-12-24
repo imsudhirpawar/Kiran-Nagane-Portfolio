@@ -8,6 +8,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 function MotionPreview({ work, enabled, className }: { work: WorkItem; enabled: boolean; className: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const visible = useInView(video, { amount: 0.65 });
+  const source = work.preview ?? work.video;
 
   useEffect(() => {
     const player = video.current;
@@ -19,10 +20,10 @@ function MotionPreview({ work, enabled, className }: { work: WorkItem; enabled: 
       player.pause();
     }
     return () => player.pause();
-  }, [enabled, visible]);
+  }, [enabled, visible, source]);
 
   return (
-    <video ref={video} src={work.preview ?? work.video} poster={work.src} muted loop playsInline preload="none" aria-hidden="true" style={{ aspectRatio: work.aspectRatio, objectFit: work.fit ?? "contain" }} className={className} />
+    <video ref={video} src={source} poster={work.src} muted loop playsInline preload="none" aria-hidden="true" style={{ aspectRatio: work.aspectRatio, objectFit: work.fit ?? "contain" }} className={className} />
   );
 }
 
