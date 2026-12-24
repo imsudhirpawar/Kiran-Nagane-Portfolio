@@ -6,9 +6,12 @@ import {
   Save, Smartphone, Trash2, UploadCloud, Video, X,
 } from "lucide-react";
 import "./studio.css";
+import { originalRatio, prepareOnlineProject, uploadOnline } from "./online-media.js";
+
+const online = /^\/imsudhirpawar(?:\/|$)/.test(location.pathname);
 
 const categories = ["Videos", "Motion", "Graphics"];
-const pages = ["Gallery", "Profile", "Experience", "Services", "Education & tools", "Code"];
+const pages = ["Gallery", "Profile", "Experience", "Services", "Education & tools", ...(online ? [] : ["Code"])];
 const anchors = { Gallery: "work", Profile: "top", Experience: "career", Services: "services", "Education & tools": "career", Code: "top" };
 const assetKinds = { Videos: "video", Motion: "motion", Graphics: "graphic" };
 const fields = {
@@ -29,9 +32,9 @@ const copyFields = [
 
 async function api(route, method = "GET", payload) {
   const headers = { "X-Portfolio-Studio": "1" };
-  if (payload !== undefined) headers["Content-Type"] = payload instanceof File ? "application/octet-stream" : "application/json";
-  const response = await fetch(`/studio-api/${route}`, {
-    method, headers, body: payload instanceof File ? payload : JSON.stringify(payload), cache: "no-store",
+  if (payload !== undefined) headers["Content-Type"] = payload instanceof Blob ? "application/octet-stream" : "application/json";
+  const response = await fetch(`${online ? "/api/portfolio" : "/studio-api"}/${route}`, {
+    method, headers, body: payload instanceof Blob ? payload : JSON.stringify(payload), cache: "no-store",
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error);
@@ -79,12 +82,15 @@ function ProjectEditor({ category, original, busy, error, close, submit }) {
   const [tag, setTag] = useState(original?.tag ?? (category === "Graphics" ? "Graphic design" : category === "Motion" ? "Motion graphics" : "Video editing"));
   const [file, setFile] = useState(null);
   const [start, setStart] = useState("");
+  const [aspectRatio, setAspectRatio] = useState(original?.aspectRatio ?? "");
+  const [fit, setFit] = useState(original?.fit ?? "");
+  const [regenerate, setRegenerate] = useState(false);
   const [first, setFirst] = useState(true);
   const image = category === "Graphics";
 
   return (
     <Modal title={original ? "Edit project" : `Add to ${category}`} close={close} locked={busy}>
-      <form onSubmit={(event) => { event.preventDefault(); submit({ title: title.trim(), tag: tag.trim(), file, start, first }); }}>
+      <form onSubmit={(event) => { event.preventDefault(); submit({ title: title.trim(), tag: tag.trim(), file, start, first, aspectRatio: aspectRatio.trim(), fit, regenerate }); }}>
         <div className="modal-body">
           {error && <p className="notice error" role="alert">{error}</p>}
           <Field label="Project title" value={title} onChange={setTitle} required autoFocus />
@@ -92,14 +98,20 @@ function ProjectEditor({ category, original, busy, error, close, submit }) {
           <label className="upload-field">
             <UploadCloud size={22} />
             <span>{file ? file.name : original ? "Choose a replacement file" : image ? "Choose a graphic" : "Choose a video"}</span>
-            <small>{image ? "JPG, PNG, or WebP" : "MP4 or MOV · Poster and muted preview generated automatically"}</small>
-            <input type="file" required={!original} accept={image ? ".jpg,.jpeg,.png,.webp" : "video/*,.mov,.mp4"} onChange={(event) => {
+            <small>{image ? "JPG, PNG, or WebP" : online ? "MP4 or WebM · Up to 16 MiB" : "MP4 or MOV · Poster and muted preview generated automatically"}</small>
+            <input type="file" required={!original} accept={image ? ".jpg,.jpeg,.png,.webp" : online ? ".mp4,.webm" : "video/*,.mov,.mp4"} onChange={(event) => {
               const selection = event.target.files?.[0];
               setFile(selection);
+              if (selection) setAspectRatio("");
               if (selection && !title) setTitle(selection.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "));
             }} />
           </label>
-          {!image && file && <Field label="Preview start (seconds)" type="number" min="0" step="0.1" value={start} onChange={setStart} placeholder="Automatic" />}
+          <Field label="Gallery aspect ratio" value={aspectRatio} onChange={setAspectRatio} placeholder="Auto · or enter 9 / 16" pattern="[1-9][0-9]{0,4}[ ]*/[ ]*[1-9][0-9]{0,4}" />
+          <label className="field"><span>Gallery fitting</span><select value={fit} onChange={(event) => setFit(event.target.value)}>
+            <option value="">Default (show full media)</option><option value="contain">Fit (show full media)</option><option value="cover">Fill (crop to frame)</option>
+          </select></label>
+          {online && !image && original && !file && <label className="checkbox"><input type="checkbox" checked={regenerate} onChange={(event) => setRegenerate(event.target.checked)} /> Regenerate poster and muted preview</label>}
+          {!image && (file || regenerate) && <Field label="Preview start (seconds)" type="number" min="0" step="0.1" value={start} onChange={setStart} placeholder="Automatic" />}
           {!original && <label className="checkbox"><input type="checkbox" checked={first} onChange={(event) => setFirst(event.target.checked)} /> Place this project first in its tab</label>}
         </div>
         <footer>
@@ -152,6 +164,22 @@ function Records({ name, list, change }) {
   );
 }
 
+function StudioCapabilities() {
+  return <section className="studio-capabilities">
+    <h2>What you can edit</h2>
+    <table>
+      <thead><tr><th scope="col">From this dashboard</th><th scope="col">From the project or hosting dashboard</th></tr></thead>
+      <tbody>
+        <tr><td>Add, replace, remove, and reorder videos, motion clips, and graphics.</td><td>Change the layout, navigation, animations, or gallery behavior.</td></tr>
+        <tr><td>Set gallery proportions and Fit or Fill. Regenerate video posters and muted previews.</td><td>Add content types or editing controls.</td></tr>
+        <tr><td>Update experience, services, education, tools, contact details, and page copy.</td><td>Change the domain, hosting, storage, or publishing rules.</td></tr>
+        <tr><td>Replace the portrait and résumé. Save a draft, preview it, and publish.</td><td>Maintain and deploy the site code through GitHub and Netlify.</td></tr>
+      </tbody>
+    </table>
+    <p>Online uploads support MP4 and WebM up to 16 MiB and JPG, PNG, WebP, and PDF up to 8 MiB. Published dashboard edits are stored on Netlify and applied over the content bundled with the site.</p>
+  </section>;
+}
+
 function App() {
   const [boot, setBoot] = useState(null);
   const [content, setContent] = useState(null);
@@ -173,7 +201,7 @@ function App() {
 
   useEffect(() => {
     api("state").then((data) => { setBoot(data); setContent(data.content); setRevision(data.revision); }).catch((error) => setStatus({ error: error.message }));
-    api("job").then(setJob).catch(() => {});
+    if (!online) api("job").then(setJob).catch(() => {});
   }, []);
   useEffect(() => {
     if (!job || job.done) return;
@@ -217,6 +245,7 @@ function App() {
   }
 
   async function upload(file, kind, title, start = "") {
+    if (online) return uploadOnline(api, file);
     const cleaned = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 56).replace(/-$/, "");
     const slug = `${cleaned || kind}-${Date.now().toString(36)}-${++importId.current}`;
     return api(`upload?${new URLSearchParams({ kind, slug, start })}`, "POST", file);
@@ -224,9 +253,16 @@ function App() {
 
   function saveProject(input) {
     action(input.file ? "Preparing media…" : "Updating project…", async () => {
-      const assets = input.file ? await upload(input.file, assetKinds[category], input.title, input.start) : {};
+      const original = project.original;
+      let assets = {};
+      if (online && (input.file || input.regenerate)) {
+        assets = await prepareOnlineProject(api, category, input.file, original, input.start);
+      } else if (input.file) {
+        assets = await upload(input.file, assetKinds[category], input.title, input.start);
+      }
+      const aspectRatio = input.aspectRatio || assets.aspectRatio || (original ? await originalRatio(original) : undefined);
       const id = project.original?.id ?? Math.max(0, ...Object.values(content.WORK_GALLERIES).flat().map((item) => item.id)) + 1;
-      const item = { ...project.original, id, title: input.title, tag: input.tag, ...assets };
+      const item = { ...project.original, id, title: input.title, tag: input.tag, ...assets, aspectRatio, fit: input.fit || undefined };
       updateGallery((list) => project.original
         ? list.map((entry) => entry.id === id ? item : entry)
         : input.first ? [item, ...list] : [...list, item]);
@@ -236,9 +272,11 @@ function App() {
   }
 
   async function save() {
+    let savedRevision = revision;
     if (dirty) {
       const reply = await api("state", "PUT", { content, revision });
-      setRevision(reply.revision);
+      savedRevision = reply.revision;
+      setRevision(savedRevision);
       setDirty(false);
     }
     if (code?.dirty) {
@@ -246,11 +284,16 @@ function App() {
       setCode({ ...code, revision: reply.revision, dirty: false });
     }
     setPreview((value) => value + 1);
+    return savedRevision;
   }
 
   function preparePublish() {
     action("Preparing changes…", async () => {
-      if (dirty || code?.dirty) await save();
+      const savedRevision = dirty || code?.dirty ? await save() : revision;
+      if (online) {
+        setPlan({ revision: savedRevision, paths: [] });
+        return;
+      }
       const changes = await api("publish");
       if (!changes.paths.length && !changes.ahead) {
         setStatus({ success: "Everything in this checkout is already on GitHub." });
@@ -263,7 +306,12 @@ function App() {
   function publish() {
     action("Starting publish…", async () => {
       const progress = await api("publish", "POST", plan);
-      setJob(progress);
+      if (online) {
+        setRevision(progress.revision);
+        setStatus({ success: progress.phase });
+      } else {
+        setJob(progress);
+      }
       setPlan(null);
     });
   }
@@ -292,8 +340,8 @@ function App() {
       <header className="topbar">
         <div className="identity"><span className="monogram">KN</span><div><strong>Portfolio Studio</strong><small>Kiran Nagane</small></div></div>
         <div className="top-actions">
-          <span className="save-state"><i className={dirty || code?.dirty ? "pending" : ""} />{dirty || code?.dirty ? "Unsaved changes" : boot ? "Local workspace" : "Connecting…"}</span>
-          <button type="button" className="button" disabled={!content || locked} onClick={() => action("Saving…", async () => { await save(); setStatus({ success: "Saved locally. Preview refreshed." }); })}><Save size={17} /> Save &amp; preview</button>
+          <span className="save-state"><i className={dirty || code?.dirty ? "pending" : ""} />{dirty || code?.dirty ? "Unsaved changes" : boot ? online ? "Online workspace" : "Local workspace" : "Connecting…"}</span>
+          <button type="button" className="button" disabled={!content || locked} onClick={() => action("Saving…", async () => { await save(); setStatus({ success: online ? "Draft saved. Preview refreshed." : "Saved locally. Preview refreshed." }); })}><Save size={17} /> Save &amp; preview</button>
           <button type="button" className="button primary" disabled={!content || locked} onClick={preparePublish}><UploadCloud size={17} /> Publish</button>
         </div>
       </header>
@@ -384,6 +432,7 @@ function App() {
                 </>}
               </fieldset>
             )}
+            {online && <StudioCapabilities />}
           </div>
         </main>
         <aside className="preview" aria-label="Portfolio preview">
@@ -397,14 +446,14 @@ function App() {
             </div>
           </header>
           <div className={`preview-body ${viewport === "phone" ? "phone" : ""}`}>
-            <iframe key={`${page}-${preview}`} ref={previewFrame} onLoad={scrollPreview} title="Local portfolio preview" src={`/?studio-preview=${preview}#${anchors[page]}`} />
+            <iframe key={`${page}-${preview}`} ref={previewFrame} onLoad={scrollPreview} title="Portfolio preview" src={`/?${online ? "cloud-preview" : "studio-preview"}=${preview}#${anchors[page]}`} />
           </div>
         </aside>
       </div>
       {project && <ProjectEditor category={category} original={project.original} busy={Boolean(busy)} error={status?.error} close={() => { setProject(null); setStatus(null); }} submit={saveProject} />}
       {plan && <Modal title="Publish portfolio" close={() => setPlan(null)} locked={Boolean(busy)}>
         <div className="modal-body">
-          <p>Studio will build the site, push to <strong>main</strong>, and check the live Netlify deploy.</p>
+          {online ? <p>Publish the saved draft to the live portfolio?</p> : <p>Studio will build the site, push to <strong>main</strong>, and check the live Netlify deploy.</p>}
           {plan.ahead > 0 && <p>This also pushes {plan.ahead} local commit{plan.ahead === 1 ? "" : "s"}.</p>}
           {plan.paths.length > 0 && <ul className="publish-files">{plan.paths.map((path) => <li key={path}>{path}</li>)}</ul>}
         </div>

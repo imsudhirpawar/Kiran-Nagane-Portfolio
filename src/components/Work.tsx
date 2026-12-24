@@ -22,7 +22,7 @@ function MotionPreview({ work, enabled, className }: { work: WorkItem; enabled: 
   }, [enabled, visible]);
 
   return (
-    <video ref={video} src={work.preview ?? work.video} poster={work.src} muted loop playsInline preload="none" aria-hidden="true" style={{ aspectRatio: work.aspectRatio }} className={className} />
+    <video ref={video} src={work.preview ?? work.video} poster={work.src} muted loop playsInline preload="none" aria-hidden="true" style={{ aspectRatio: work.aspectRatio, objectFit: work.fit ?? "contain" }} className={className} />
   );
 }
 
@@ -156,14 +156,14 @@ export default function Work() {
                 className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl border border-ink/15 bg-ink/[0.06] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:mb-4"
               >
                 {w.video ? (
-                  <MotionPreview work={w} enabled={previews && !active} className="card-wipe block aspect-video w-full object-cover" />
+                  <MotionPreview work={w} enabled={previews && !active} className="card-wipe block aspect-video w-full object-contain" />
                 ) : (
                   <img
                     src={w.src}
                     alt={w.title}
                     loading="lazy"
                     decoding="async"
-                    style={{ aspectRatio: w.aspectRatio ? `auto ${w.aspectRatio}` : undefined }}
+                    style={{ aspectRatio: w.aspectRatio, objectFit: w.fit }}
                     className="block h-auto w-full object-contain"
                   />
                 )}

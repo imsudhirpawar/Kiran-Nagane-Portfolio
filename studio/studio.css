@@ -204,3 +204,13 @@ textarea.code-editor { display: block; margin-top: 10px; width: 100%; min-height
   .project-grid { gap: 8px; }
   .two-columns { grid-template-columns: 1fr; }
 }
+
+.studio-capabilities {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #ddd5c7;
+}
+.studio-capabilities h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+.studio-capabilities table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.84rem; line-height: 1.45; }
+.studio-capabilities th, .studio-capabilities td { padding: 0.65rem 0.65rem 0.65rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid #ddd5c7; }
+.studio-capabilities p { margin: 1rem 0 0; font-size: 0.8rem; }

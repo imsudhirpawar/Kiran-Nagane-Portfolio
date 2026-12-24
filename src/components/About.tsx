@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, Asterisk, ChevronDown, MapPin, Palette, Rocke
 
 import { CONTACT, SITE_COPY } from "../data";
 
-const FACTS = [
+const FACTS = () => [
   { k: "Based in", v: CONTACT.location },
   { k: "Born in", v: "Maharashtra, India" },
   { k: "Full name", v: CONTACT.name },
@@ -79,7 +79,7 @@ export default function About() {
                   <MapPin size={14} className="text-accent" />
                 </div>
                 <dl className="divide-y divide-line-paper">
-                  {FACTS.map((f) => (
+                  {FACTS().map((f) => (
                     <div key={f.k} className="grid grid-cols-[92px_1fr] gap-3 py-3.5">
                       <dt className="font-mono text-[9px] uppercase leading-relaxed tracking-[0.2em] text-paper/45">
                         {f.k}

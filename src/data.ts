@@ -1,4 +1,4 @@
-export const CONTACT = {
+export let CONTACT = {
   name: "Kiran Rajesh Nagane",
   role: "Art Director & Video Editor",
   location: "Mumbai, India",
@@ -12,7 +12,7 @@ export const CONTACT = {
   portrait: "/images/profile.jpeg",
 };
 
-export const SITE_COPY = {
+export let SITE_COPY = {
   heroFirstName: "Kiran",
   heroLastName: "Nagane",
   heroIntroduction: "I lead the visual direction of campaigns and edit videos for digital, social, and outdoor formats.",
@@ -35,9 +35,10 @@ export interface WorkItem {
   video?: string;
   preview?: string;
   aspectRatio?: string;
+  fit?: "contain" | "cover";
 }
 
-export const WORK_GALLERIES = {
+export let WORK_GALLERIES = {
   "Videos": [
     {
       "id": 100,
@@ -511,7 +512,7 @@ export const WORK_GALLERIES = {
 export type WorkCategory = keyof typeof WORK_GALLERIES;
 export const WORK_FILTERS = Object.keys(WORK_GALLERIES) as WorkCategory[];
 
-export const SERVICES = [
+export let SERVICES = [
   {
     title: "Art Direction & Campaign Design",
     desc: "Develop campaign concepts and visual direction, then guide design and video teams through production.",
@@ -543,7 +544,7 @@ export interface ExperienceItem {
   ig?: string;
 }
 
-export const EXPERIENCE: ExperienceItem[] = [
+export let EXPERIENCE: ExperienceItem[] = [
   {
     period: "Nov 2024 — Present",
     role: "Art Director",
@@ -610,11 +611,20 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
-export const EDUCATION = [
+export let EDUCATION = [
   { period: "2018 — 2022", title: "PDP in 3D Animation", org: "Zee Institute of Creative Arts (ZICA), Nashik" },
   { period: "2019 — 2022", title: "Bachelor of Commerce", org: "Yashwantrao Chavan Open University, Nashik" },
   { period: "2017 — 2018", title: "Higher Secondary Certificate", org: "S. N. J. B. Science College, Chandwad" },
   { period: "2015 — 2016", title: "Secondary School Certificate", org: "A. B. Boys Highschool, Chalisgaon" },
 ];
 
-export const TOOLS = ["Adobe Photoshop", "Adobe Illustrator", "Adobe Premiere Pro", "Adobe After Effects", "Canva"];
+export let TOOLS = ["Adobe Photoshop", "Adobe Illustrator", "Adobe Premiere Pro", "Adobe After Effects", "Canva"];
+
+
+export function getPortfolioContent() {
+  return { CONTACT, SITE_COPY, WORK_GALLERIES, EXPERIENCE, SERVICES, EDUCATION, TOOLS };
+}
+
+export function applyPortfolioContent(content: ReturnType<typeof getPortfolioContent>) {
+  ({ CONTACT, SITE_COPY, WORK_GALLERIES, EXPERIENCE, SERVICES, EDUCATION, TOOLS } = content);
+}
